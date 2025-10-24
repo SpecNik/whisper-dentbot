@@ -1,0 +1,20 @@
+services:
+  whisper:
+    build: .
+    image: local/whisper-cpu:latest
+    container_name: whisper-cpu
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_NAME: small
+      COMPUTE_TYPE: int8
+      NUM_WORKERS: "4"
+      XDG_CACHE_HOME: /models_cache
+    volumes:
+      - models_cache:/models_cache
+      - ./data:/data
+      - ./ui:/app/ui:ro
+
+volumes:
+  models_cache:
